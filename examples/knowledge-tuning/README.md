@@ -1,6 +1,6 @@
-# Run knowledge tuning on OpenShift AI with InstructLab
+# Run knowledge tuning on Red Hat OpenShift AI with InstructLab
 
-Inject domain-specific knowledge into an AI model on OpenShift AI using InstructLab. Walk through a FINTRAC/AML compliance use case with Jupyter notebooks.
+This AI quickstart shows how to inject domain-specific knowledge into an AI model on **Red Hat® OpenShift® AI** using InstructLab. Walk through a FINTRAC/AML compliance use case with Jupyter notebooks.
 
 ## Table of contents
 
@@ -28,11 +28,11 @@ You complete six sequential steps in an OpenShift AI workbench: base model evalu
 
 *Figure 1. End-to-end workflow overview*
 
-![End-to-end workflow overview](docs/images/overall-flow.png)
+![Diagram of the knowledge-tuning workflow from base model evaluation through data processing, knowledge generation, mixing, training, and evaluation](docs/images/overall-flow.png)
 
 *Figure 2. End-to-end workflow details*
 
-![End-to-end workflow details](docs/images/detailed-flow.png)
+![Diagram showing detailed steps for each phase of the knowledge-tuning pipeline](docs/images/detailed-flow.png)
 
 ## Requirements
 
@@ -49,7 +49,7 @@ Your Red Hat OpenShift cluster administrator must configure a persistent volume 
   - Memory: request 100 GiB, limit 100 GiB.
   - NVIDIA GPU: request 1, limit 1.
 
-See [Enabling accelerators](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/enabling-accelerators_accelerators) and [Creating a hardware profile](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/working-with-hardware-profiles_accelerators).
+See [Enabling accelerators in Red Hat OpenShift AI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/enabling-accelerators_accelerators) and [Creating a hardware profile in Red Hat OpenShift AI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/working-with-hardware-profiles_accelerators).
 
 ### Minimum software requirements
 
@@ -72,9 +72,9 @@ See [Enabling accelerators](https://docs.redhat.com/en/documentation/red_hat_ope
 
 ## Reference
 
-- [InstructLab](https://github.com/instructlab/instructlab) methodology.
+- [InstructLab methodology](https://github.com/instructlab/instructlab).
 - [Red Hat OpenShift AI documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/).
-- [Red Hat AI examples](https://github.com/red-hat-data-services/red-hat-ai-examples) (this repository).
+- [Red Hat AI examples repository](https://github.com/red-hat-data-services/red-hat-ai-examples) (this repository).
 
 ## Guided experience
 
