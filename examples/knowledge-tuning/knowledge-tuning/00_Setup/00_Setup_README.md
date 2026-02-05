@@ -2,7 +2,7 @@
 
 ## Navigation
 
-- Overview - [Knowledge Tuning Overview](../README.md)
+- Overview - [Knowledge Tuning Overview](../../README.md)
 - Setup
 - Module 01 - [Base Model Evaluation](../01_Base_Model_Evaluation/01_Base_Model_Evaluation_README.md)
 - Module 02 - [Data Processing](../02_Data_Processing/02_Data_Processing_README.md)
@@ -106,7 +106,7 @@ NOTE: If you made a mistake, you can edit the workbench to make changes.
 
 ## Clone the example Git repository
 
-The files for each step in the Knowledge Tuning example end-to-end workflow are organized in subfolders of the `https://github.com/red-hat-data-services/red-hat-ai-examples` Git repository. From your workbench, access the JupyterLab environment and clone the example Git repository.
+The files for each step in the Knowledge Tuning example end-to-end workflow are organized in subfolders of this repository. From your workbench, access the JupyterLab environment and clone the repository.
 
 ### Prerequisites
 
@@ -124,11 +124,11 @@ The files for each step in the Knowledge Tuning example end-to-end workflow are 
 
    a. On the toolbar, click the **Git Clone** icon.
 
-   b. Enter the following example Git **https** URL: <https://github.com/red-hat-data-services/red-hat-ai-examples.git>
+   b. Enter the following **https** URL: `https://github.com/red-hat-data-services/red-hat-ai-examples.git`
 
-   c. Select the **Include submodules** option, and then click **Clone**.
+   c. Click **Clone**.
 
-   d. In the file browser, double-click the folders to browse to the newly-created **red-hat-ai-examples/examples/knowledge-tuning** folder.
+   d. In the file browser, open **examples/knowledge-tuning/knowledge-tuning** (the folder that contains the step subfolders 00_Setup, 01_Base_Model_Evaluation, and so on). Work from inside that folder for all steps.
 
 ### Verification
 

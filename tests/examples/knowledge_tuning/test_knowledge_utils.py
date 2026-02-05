@@ -11,7 +11,12 @@ import pytest
 # Add the knowledge-tuning utils to path
 repo_root = Path(__file__).parent.parent.parent.parent
 utils_path = (
-    repo_root / "examples" / "knowledge-tuning" / "04_Knowledge_Mixing" / "utils"
+    repo_root
+    / "examples"
+    / "knowledge-tuning"
+    / "knowledge-tuning"
+    / "04_Knowledge_Mixing"
+    / "utils"
 )
 sys.path.insert(0, str(utils_path))
 

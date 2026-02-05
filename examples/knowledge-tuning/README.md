@@ -1,45 +1,94 @@
+# Run knowledge tuning on OpenShift AI with InstructLab
 
-# Knowledge Tuning example
+Inject domain-specific knowledge into an AI model on OpenShift AI using InstructLab. Walk through a FINTRAC/AML compliance use case with Jupyter notebooks.
 
-Welcome! This repository contains a self-contained Knowledge Tuning example that uses the InstructLab methodology.
+## Table of contents
 
-By following the steps in this example, you learn how to inject domain-specific knowledge into an AI model, improving its accuracy and relevance for an example use case.
+- [Detailed description](#detailed-description)
+- [See it in action](#see-it-in-action)
+- [Architecture diagrams](#architecture-diagrams)
+- [Requirements](#requirements)
+- [Deploy](#deploy)
+- [Delete](#delete)
+- [Reference](#reference)
+- [Guided experience](#guided-experience)
+- [Tags](#tags)
 
-## Overview of the example end-to-end workflow
+## Detailed description
 
-In this example workflow, you complete the following modules sequentially in your workbench environment, as illustrated in Figure 1 and Figure 2:
+A Canadian bank wants its employees to use an internal chatbot to get accurate information about client identification methods required by the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC). A general-purpose language model lacks the specific knowledge of Canadian anti-money laundering (AML) regulations and may give generic or incorrect answers. This quickstart shows how to fine-tune a base model on official FINTRAC guidance so it provides accurate, context-specific answers.
 
-1. Base Model Evaluation - Run the base model before you train, to evaluate its preliminary performance.
-2. Data Processing — Convert a URL page to structured Markdown format by using Docling. Chunk text and produce a small seed dataset.
-3. Knowledge Generation — Expand the seed dataset and generate more question and answer (Q&A) pairs by using an LLM teacher model.
-4. Knowledge Mixing — Combine generated Q&A pairs and summaries into training mixes.
-5. Model Training — Fine-tune a model by using the training mixes.
-6. Evaluation — Run the trained model and generated datasets against held-out test data.
+You complete six sequential steps in an OpenShift AI workbench: base model evaluation, data processing (Docling, chunking, seed dataset), knowledge generation (Q&A expansion with an LLM teacher), knowledge mixing (training mixes), model training (fine-tuning), and evaluation. The example uses a teacher-student setup: the student (base) model is `RedHatAI/Llama-3.1-8B-Instruct` and the teacher is `openai/gpt-oss-120b`. Both are open-source; no API keys are required.
+
+## See it in action
+
+*Optional: add a link to an Arcade or video when available.*
+
+## Architecture diagrams
 
 *Figure 1. End-to-end workflow overview*
 
-![End-to-end workflow overview diagram](../../assets/usecase/knowledge-tuning/Overall%20Flow.png)
+![End-to-end workflow overview](docs/images/overall-flow.png)
 
 *Figure 2. End-to-end workflow details*
 
-![End-to-end workflow detailed diagram](../../assets/usecase/knowledge-tuning/Detailed%20Flow.png)
+![End-to-end workflow details](docs/images/detailed-flow.png)
 
-## About the example use case
+## Requirements
 
-A Canadian bank wants its employees to use the bank’s internal chatbot app to obtain accurate information about the client identification methods required by the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC).
+### Notes on requirements
 
-A general-purpose language model lacks the specific, nuanced knowledge of Canadian anti-money laundering (AML) regulations. When asked a detailed, specific question, it is likely to provide a generic or incorrect answer.
+Your Red Hat OpenShift cluster administrator must configure a persistent volume and GPU, and an OpenShift AI administrator must create a hardware profile with the resources below. GPUs are optional for data processing and mixing notebooks but required for model training.
 
-In this example, your goal is to fine-tune a base model on the official FINTRAC guidance so that it provides accurate, context-specific answers that reflect the actual regulations.
+### Minimum hardware requirements
 
-## About the models
+- Persistent volume: 200 GB or greater.
+- NVIDIA GPU: for full model training, at least one NVIDIA A100 40 GB or similar; for smaller student models, 8–16 GB GPU.
+- Hardware profile (to be created by OpenShift AI administrator):
+  - CPU: request 100 cores, limit 100 cores.
+  - Memory: request 100 GiB, limit 100 GiB.
+  - NVIDIA GPU: request 1, limit 1.
 
-This example follows the Teacher-Student model paradigm. The student model (also known as the base model) is `RedHatAI/Llama-3.1-8B-Instruct`. The teacher model is `openai/gpt-oss-120b`. The teacher model is a large, complex, and highly accurate model that serves as a source of knowledge. It generates training data for the smaller student model. The student model learns from the teacher’s outputs to improve its performance. Both models in this example are open-source and do not require API keys to access them.
+See [Enabling accelerators](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/enabling-accelerators_accelerators) and [Creating a hardware profile](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.0/html/working_with_accelerators/working-with-hardware-profiles_accelerators).
 
-## About the example Git repo structure
+### Minimum software requirements
 
-The files for each module in the workflow are organized in subfolders of this Git repository, under the `examples/knowledge-tuning/` folder. Each subfolder contains a notebook, a `pyproject.toml` file for dependencies, an `.env.example` file for environment variables, and a `README.md` file.
+- Red Hat OpenShift AI (tested with self-managed 3.0; see OpenShift AI documentation for your version).
+- Workbench image: **Jupyter | Minimal | CUDA | Python 3.12**, version 2025.2 (or later as supported).
 
-## Next step
+## Deploy
 
-Proceed to [Setup](./00_Setup/00_Setup_README.md).
+1. **Create a project** in OpenShift AI (Projects → Create project).
+2. **Create a workbench** in that project: choose the **Jupyter | Minimal | CUDA | Python 3.12** image (e.g. 2025.2), select the hardware profile created by your administrator, then create the workbench.
+3. **Open JupyterLab** from the workbench link, then clone the repository:
+   - Use **Git → Clone** and enter: `https://github.com/red-hat-data-services/red-hat-ai-examples.git`
+   - After cloning, open **`examples/knowledge-tuning/knowledge-tuning`** (the folder that contains the step subfolders 00_Setup, 01_Base_Model_Evaluation, and so on).
+4. **Start with Setup**: open [Setup](knowledge-tuning/00_Setup/00_Setup_README.md) and follow the instructions. Then follow the [Guided experience](#guided-experience) steps in order.
+
+## Delete
+
+- In OpenShift AI, delete the workbench when finished (Workbenches → select workbench → Delete).
+- Optionally delete the project (Projects → select project → Delete) to remove all associated resources.
+
+## Reference
+
+- [InstructLab](https://github.com/instructlab/instructlab) methodology.
+- [Red Hat OpenShift AI documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/).
+- [Red Hat AI examples](https://github.com/red-hat-data-services/red-hat-ai-examples) (this repository).
+
+## Guided experience
+
+Complete the steps in order. Each step has a README and, where applicable, a Jupyter notebook.
+
+1. [Setup](knowledge-tuning/00_Setup/00_Setup_README.md) — Configure project, workbench, and clone the repo.
+2. [Base Model Evaluation](knowledge-tuning/01_Base_Model_Evaluation/01_Base_Model_Evaluation_README.md) — Evaluate the base model before training.
+3. [Data Processing](knowledge-tuning/02_Data_Processing/02_Data_Processing_README.md) — Convert content to structured Markdown, chunk text, create seed dataset.
+4. [Knowledge Generation](knowledge-tuning/03_Knowledge_Generation/03_Knowledge_Generation_README.md) — Generate Q&A pairs with the teacher model.
+5. [Knowledge Mixing](knowledge-tuning/04_Knowledge_Mixing/04_Knowledge_Mixing_README.md) — Combine Q&A and summaries into training mixes.
+6. [Model Training](knowledge-tuning/05_Model_Training/05_Model_Training_README.md) — Fine-tune the model with the training mixes.
+7. [Evaluation](knowledge-tuning/06_Evaluation/06_Evaluation_README.md) — Run the trained model and evaluate against test data.
+
+## Tags
+
+- **Industry**: Financial services
+- **Product**: OpenShift AI

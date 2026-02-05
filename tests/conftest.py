@@ -52,10 +52,19 @@ def all_pyproject_files(repo_root):
 
 @pytest.fixture(scope="session")
 def knowledge_tuning_path(repo_root):
-    """Get knowledge-tuning directory path."""
+    """Get knowledge-tuning example root (README, docs, and knowledge-tuning/ content dir)."""
     path = repo_root / "examples" / "knowledge-tuning"
     if not path.exists():
         pytest.skip("knowledge-tuning directory not found")
+    return path
+
+
+@pytest.fixture(scope="session")
+def knowledge_tuning_steps_path(knowledge_tuning_path):
+    """Get path to the nested knowledge-tuning content (steps, .env.example)."""
+    path = knowledge_tuning_path / "knowledge-tuning"
+    if not path.exists():
+        pytest.skip("knowledge-tuning/knowledge-tuning directory not found")
     return path
 
 

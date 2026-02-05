@@ -27,9 +27,9 @@ class TestKnowledgeTuningStructure:
         readme = knowledge_tuning_path / "README.md"
         assert readme.exists(), "README.md not found"
 
-    def test_env_example_exists(self, knowledge_tuning_path):
+    def test_env_example_exists(self, knowledge_tuning_steps_path):
         """Test that .env.example exists."""
-        env_example = knowledge_tuning_path / ".env.example"
+        env_example = knowledge_tuning_steps_path / ".env.example"
         assert env_example.exists(), ".env.example not found"
 
     @pytest.mark.parametrize(
@@ -44,9 +44,9 @@ class TestKnowledgeTuningStructure:
             "06_Evaluation",
         ],
     )
-    def test_step_directories_exist(self, knowledge_tuning_path, step_dir):
+    def test_step_directories_exist(self, knowledge_tuning_steps_path, step_dir):
         """Test that all step directories exist."""
-        step_path = knowledge_tuning_path / step_dir
+        step_path = knowledge_tuning_steps_path / step_dir
         assert step_path.is_dir(), f"{step_dir} directory not found"
 
     @pytest.mark.parametrize(
@@ -60,9 +60,9 @@ class TestKnowledgeTuningStructure:
             "06_Evaluation",
         ],
     )
-    def test_step_has_pyproject_toml(self, knowledge_tuning_path, step_dir):
+    def test_step_has_pyproject_toml(self, knowledge_tuning_steps_path, step_dir):
         """Test that each step has a pyproject.toml file."""
-        pyproject = knowledge_tuning_path / step_dir / "pyproject.toml"
+        pyproject = knowledge_tuning_steps_path / step_dir / "pyproject.toml"
         assert pyproject.exists(), f"pyproject.toml not found in {step_dir}"
 
 
@@ -70,10 +70,10 @@ class TestBaseModelEvaluationNotebook:
     """Smoke tests for Base Model Evaluation notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
         path = (
-            knowledge_tuning_path
+            knowledge_tuning_steps_path
             / "01_Base_Model_Evaluation"
             / "Base_Model_Evaluation.ipynb"
         )
@@ -136,9 +136,9 @@ class TestDataProcessingNotebook:
     """Smoke tests for Data Processing notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
-        path = knowledge_tuning_path / "02_Data_Processing" / "Data_Processing.ipynb"
+        path = knowledge_tuning_steps_path / "02_Data_Processing" / "Data_Processing.ipynb"
         assert path.exists(), "Data_Processing.ipynb not found"
         return path
 
@@ -167,10 +167,10 @@ class TestKnowledgeGenerationNotebook:
     """Smoke tests for Knowledge Generation notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
         path = (
-            knowledge_tuning_path
+            knowledge_tuning_steps_path
             / "03_Knowledge_Generation"
             / "Knowledge_Generation.ipynb"
         )
@@ -196,9 +196,9 @@ class TestKnowledgeMixingNotebook:
     """Smoke tests for Knowledge Mixing notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
-        path = knowledge_tuning_path / "04_Knowledge_Mixing" / "Knowledge_Mixing.ipynb"
+        path = knowledge_tuning_steps_path / "04_Knowledge_Mixing" / "Knowledge_Mixing.ipynb"
         assert path.exists(), "Knowledge_Mixing.ipynb not found"
         return path
 
@@ -216,9 +216,9 @@ class TestModelTrainingNotebook:
     """Smoke tests for Model Training notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
-        path = knowledge_tuning_path / "05_Model_Training" / "Model_Training.ipynb"
+        path = knowledge_tuning_steps_path / "05_Model_Training" / "Model_Training.ipynb"
         assert path.exists(), "Model_Training.ipynb not found"
         return path
 
@@ -241,9 +241,9 @@ class TestEvaluationNotebook:
     """Smoke tests for Evaluation notebook."""
 
     @pytest.fixture
-    def notebook_path(self, knowledge_tuning_path):
+    def notebook_path(self, knowledge_tuning_steps_path):
         """Get notebook path."""
-        path = knowledge_tuning_path / "06_Evaluation" / "Evaluation.ipynb"
+        path = knowledge_tuning_steps_path / "06_Evaluation" / "Evaluation.ipynb"
         assert path.exists(), "Evaluation.ipynb not found"
         return path
 

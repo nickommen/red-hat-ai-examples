@@ -3,7 +3,7 @@
 
 ## Navigation
 
-- [Knowledge Tuning Overview](../README.md)
+- [Knowledge Tuning Overview](../../README.md)
 - [Setup](../00_Setup/00_Setup_README.md)
 - [Module 1: Base Model Evaluation](../01_Base_Model_Evaluation/01_Base_Model_Evaluation_README.md)
 - [Module 2: Data Processing](../02_Data_Processing/02_Data_Processing_README.md)

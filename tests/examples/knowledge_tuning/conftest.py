@@ -7,16 +7,16 @@ import pytest
 
 
 @pytest.fixture
-def notebook_files(knowledge_tuning_path):
+def notebook_files(knowledge_tuning_path, knowledge_tuning_steps_path):
     """Return list of all notebook files in knowledge-tuning."""
-    notebooks = list(knowledge_tuning_path.rglob("*.ipynb"))
+    notebooks = list(knowledge_tuning_steps_path.rglob("*.ipynb"))
     return sorted(notebooks)
 
 
 @pytest.fixture
-def pyproject_files(knowledge_tuning_path):
+def pyproject_files(knowledge_tuning_path, knowledge_tuning_steps_path):
     """Return list of all pyproject.toml files in knowledge-tuning."""
-    pyprojects = list(knowledge_tuning_path.rglob("pyproject.toml"))
+    pyprojects = list(knowledge_tuning_steps_path.rglob("pyproject.toml"))
     return sorted(pyprojects)
 
 
